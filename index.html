@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>Гарантия холода — ремонт холодильников</title>
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
+<style>
+
+body { margin:0; font-family:'Inter',sans-serif; background:#f8fafc; }
+
+
+
+/* HEADER */
+
+.header {
+
+  position:sticky;
+
+  top:0;
+
+  background:white;
+
+  z-index:1000;
+
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+
+}
+
+.container {
+
+  max-width:1200px;
+
+  margin:auto;
+
+  padding:15px;
+
+}
+
+.nav {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+}
+
+.logo { font-weight:700; color:#007BFF; }
+
+
+
+/* MENU */
+
+.menu {
+
+  display:flex;
+
+  gap:20px;
+
+}
+
+.burger {
+
+  display:none;
+
+  font-size:24px;
+
+  cursor:pointer;
+
+}
+
+
+
+/* HERO */
+
+.hero {
+
+  background:linear-gradient(135deg,#007BFF,#003366);
+
+  color:white;
+
+  text-align:center;
+
+  padding:100px 20px;
+
+}
+
+.hero h1 { font-size:32px; }
+
+
+
+/* BUTTON */
+
+.btn {
+
+  padding:14px 24px;
+
+  border:none;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+  margin:10px;
+
+}
+
+.primary { background:#007BFF; color:white; }
+
+
+
+/* SECTION */
+
+.section { padding:60px 20px; text-align:center; }
+
+
+
+/* GRID */
+
+.grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:20px;
+
+}
+
+.card {
+
+  background:white;
+
+  padding:20px;
+
+  border-radius:10px;
+
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+
+}
+
+
+
+/* FLOAT */
+
+.floating {
+
+  position:fixed;
+
+  bottom:20px;
+
+  right:20px;
+
+}
+
+.floating a {
+
+  display:block;
+
+  margin:10px 0;
+
+  background:#007BFF;
+
+  color:white;
+
+  padding:15px;
+
+  border-radius:50%;
+
+  text-decoration:none;
+
+}
+
+
+
+/* FORM */
+
+input, textarea {
+
+  width:100%;
+
+  padding:12px;
+
+  margin:10px 0;
+
+}
+
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width:768px){
+
+
+
+  .menu {
+
+    position:absolute;
+
+    top:60px;
+
+    right:0;
+
+    background:white;
+
+    flex-direction:column;
+
+    width:200px;
+
+    display:none;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+  }
+
+
+
+  .menu.active { display:flex; }
+
+
+
+  .burger { display:block; }
+
+
+
+  .hero h1 { font-size:24px; }
+
+
+
+  .btn {
+
+    width:100%;
+
+    margin:8px 0;
+
+  }
+
+
+
+  .container { padding:10px; }
+
+}
+
+
+
+/* ===== TABLET ===== */
+
+@media (max-width:1024px){
+
+  .hero { padding:80px 15px; }
+
+  .hero h1 { font-size:28px; }
+
+}
+
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header class="header">
+
+<div class="container nav">
+
+  <div class="logo">Гарантия холода</div>
+
+
+
+  <div class="burger" onclick="toggleMenu()">☰</div>
+
+
+
+  <nav class="menu" id="menu">
+
+    <a href="#services">Услуги</a>
+
+    <a href="#form">Заявка</a>
+
+    <a href="#contacts">Контакты</a>
+
+  </nav>
+
+</div>
+
+</header>
+
+
+
+<section class="hero">
+
+<h1>Ремонт холодильников и кондиционеров</h1>
+
+<p>Выезд за 1 час • Гарантия 12 месяцев</p>
+
+
+
+<button class="btn primary" onclick="scrollToForm()">Вызвать мастера</button> <a href="https://wa.me/79991234567" class="btn primary">WhatsApp</a>
+
+
+
+</section>
+
+
+
+<section id="services" class="section">
+
+<h2>Наши услуги</h2>
+
+<div class="grid">
+
+<div class="card">Ремонт холодильников</div>
+
+<div class="card">Ремонт морозильных камер</div>
+
+<div class="card">Чистка кондиционеров</div>
+
+<div class="card">Установка кондиционеров</div>
+
+</div>
+
+</section>
+
+
+
+<section id="form" class="section">
+
+<h2>Оставьте заявку</h2>
+
+<form id="leadForm">
+
+<input placeholder="Имя" required>
+
+<input placeholder="Телефон" required>
+
+<textarea placeholder="Проблема"></textarea>
+
+<button class="btn primary">Отправить</button>
+
+</form>
+
+</section>
+
+
+
+<section id="contacts" class="section">
+
+<h2>Контакты</h2>
+
+<p>+7 (999) 123-45-67</p>
+
+</section>
+
+
+
+<div class="floating">
+
+<a href="tel:+79991234567">📞</a>
+
+<a href="https://wa.me/79991234567">💬</a>
+
+</div>
+
+
+
+<script>
+
+function scrollToForm(){
+
+  document.getElementById("form").scrollIntoView({behavior:"smooth"});
+
+}
+
+
+
+function toggleMenu(){
+
+  document.getElementById("menu").classList.toggle("active");
+
+}
+
+
+
+// WhatsApp
+
+document.getElementById("leadForm").addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  window.open("https://wa.me/79991234567?text=Нужен ремонт", "_blank");
+
+});
+
+</script>
+
+
+
+</body>
+
+</html>
+
